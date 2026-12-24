@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulbula market bubble monitor</title>
+<meta name="claude:search" content="Bulbula is a research dashboard that scores Indian stock indices for bubble risk each week using LPPLS calibrations and six other price indicators. You can rewind the monitor to any week since the 1990s, browse an atlas of bubbles from 1720 onward, read the literature study and the model's honest scorecard, test a risk overlay, and fit the LPPLS model in the browser. It is an indigo instrument panel with a seven-petal score flower and interactive charts. Also known as a market bubble early-warning monitor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@600&amp;family=Anek+Latin:wdth,wght@75..125,300..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#monitor" aria-label="Bulbula, home">
+      <span class="deva" lang="hi">बुलबुला</span>
+      <span class="latin">Bulbula</span>
+      <span class="strap">Bubble early warning for Indian equities. <span lang="hi">बुलबुला</span> is Hindi for bubble.</span>
+    </a>
+    <nav class="nav" aria-label="Views">
+      <a href="#monitor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 4-8 5 9"/><path d="M3 21h18"/></svg>Monitor</a>
+      <a href="#indicators"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/></svg>Indicators</a>
+      <a href="#atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/><circle cx="7" cy="12" r="2.5"/><circle cx="14" cy="12" r="1.5"/><circle cx="19" cy="12" r="1"/><path d="M7 5v2M14 6v2M19 7v2"/></svg>Bubble atlas</a>
+      <a href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>Research</a>
+      <a href="#model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M4 18c5 0 4-12 14-12"/></svg>Model scorecard</a>
+      <a href="#risk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Risk lab</a>
+      <a href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/></svg>LPPL lab</a>
+    </nav>
+    <div class="rail-foot">
+      <button class="theme-btn" type="button" id="theme-btn">Switch light / dark</button>
+      <span class="asof" id="asof"></span>
+      <span>A research prototype built on public price data. It is not investment advice.</span>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1"><div class="view"><p class="loading">Loading Bulbula&hellip;</p></div></main>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<script src="js/scales.js"></script>
+<script src="js/lppls.js"></script>
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/views/monitor.js"></script>
+<script src="js/views/indicators.js"></script>
+<script src="js/views/atlas.js"></script>
+<script src="js/views/research.js"></script>
+<script src="js/views/model.js"></script>
+<script src="js/views/risk.js"></script>
+<script src="js/views/lab.js"></script>
+<script>
+  document.getElementById('theme-btn').addEventListener('click', B.toggleTheme);
+  B.start();
+</script>
+</body>
+</html>
