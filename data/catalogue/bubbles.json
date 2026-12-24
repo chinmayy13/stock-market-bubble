@@ -1,0 +1,115 @@
+{
+  "_about": "Curated layer of the bubble atlas, 1700-2021. `named` attaches names and context to peaks the rule in bulbula.labels finds in real price data. `case_studies` are real-data episodes analysed by direct LPPLS fit because they lack the three years of history the classifier needs. `reconstructed` paths are interpolated between published quotes and are illustrative only: they never enter model training or any reported metric. `narrative` entries have no price series in this project.",
+
+  "themes": {
+    "india_1994": "After the 1991 reforms India opened to foreign institutional investors in 1992-93. Inflows and a primary-market boom lifted prices until money tightened in late 1994.",
+    "india_2000": "Technology, media and telecom shares led a rally concentrated in a handful of names, the 'K-10' favoured by broker Ketan Parekh. The 2001 payments crisis and the global tech bust ended it.",
+    "india_2006": "A four-year emerging-market rally broke in the global sell-off of May 2006.",
+    "india_2008": "Record foreign inflows, credit growth and an IPO wave between 2004 and 2007 ended with the global financial crisis of 2008.",
+    "india_2010": "Stimulus and returning foreign money drove a fast rebound from the 2009 lows. Inflation, rate rises and governance scandals stalled it in late 2010.",
+    "india_2018": "A domestic-liquidity rally in mid caps, small caps and property stocks through 2017 reversed in 2018 as the IL&FS default tightened credit.",
+    "india_late": "After the catalogue era. Used only as out-of-sample holdout."
+  },
+
+  "named": {
+    "nifty50:1994": {"name": "India's first FII boom", "theme": "india_1994"},
+    "nifty50:2000": {"name": "Dot-com and Ketan Parekh rally", "theme": "india_2000"},
+    "nifty50:2008": {"name": "The 2008 liquidity boom", "theme": "india_2008"},
+    "niftyit:2000": {"name": "Indian IT bubble", "theme": "india_2000"},
+    "niftyjr:2000": {"name": "Next 50 in the TMT rally", "theme": "india_2000"},
+    "niftyfmcg:1999": {"name": "FMCG re-rating of 1999", "story": "Consumer staples re-rated sharply in the late-1990s bull market and de-rated as money rotated into technology shares."},
+    "djia:1899": {"name": "The great merger wave", "story": "Industrial consolidation and recovery from the 1890s depression more than doubled the Dow in under three years."},
+    "djia:1906": {"name": "Run-up to the Panic of 1907", "story": "A copper and trust-company boom peaked in January 1906. The slide that followed ended in the bank runs of October 1907."},
+    "djia:1909": {"name": "Post-panic rebound", "story": "The recovery from the 1907 lows ran until late 1909 and gave back about a quarter in 1910."},
+    "djia:1916": {"name": "The war-bride boom", "story": "Export orders from wartime Europe lifted industrial shares until the United States entered the war."},
+    "djia:1919": {"name": "Post-war inflation boom", "story": "A speculative peace-time rally ended when the Federal Reserve raised rates into the depression of 1920-21."},
+    "djia:1929": {"name": "The Roaring Twenties", "story": "Margin lending and investment trusts fed the decade's final leg. The crash of October 1929 began a decline that reached 89% by July 1932."},
+    "djia:1937": {"name": "The 1937 recovery peak", "story": "The rebound from the Depression lows ended when fiscal and monetary policy tightened together."},
+    "djia:1946": {"name": "Post-war boom", "story": "A demobilisation rally faded as price controls lifted and inflation jumped."},
+    "djia:1973": {"name": "The Nifty Fifty", "story": "One-decision growth stocks carried the market to its January 1973 high before the oil shock and the 1973-74 bear market."},
+    "djia:1976": {"name": "Mid-seventies recovery", "story": "The rebound from the 1974 low stalled below 1,000 as inflation re-accelerated."},
+    "djia:1987": {"name": "Black Monday", "story": "Portfolio insurance and a takeover boom carried the Dow up 133% in under three years. It lost 22.6% on 19 October 1987."},
+    "wti:1990": {"name": "Gulf War oil spike", "story": "Iraq's invasion of Kuwait doubled crude in two months. A supply shock more than a speculative bubble; the rule flags it on price behaviour alone."},
+    "wti:2000": {"name": "Turn-of-century oil rebound", "story": "OPEC cuts took crude from about $11 in late 1998 to the mid-$30s in 2000 before the 2001 recession."},
+    "wti:2008": {"name": "The oil super-spike", "story": "WTI reached $145 in July 2008 and fell 77% in five months as the financial crisis hit demand."},
+    "wti:2022": {"name": "Post-pandemic energy shock", "story": "After the catalogue era. Used only as out-of-sample holdout."},
+    "btc:2013": {"name": "Bitcoin's first mass mania", "story": "Bitcoin passed $1,000 in late 2013. The Mt. Gox collapse followed within months."},
+    "btc:2017": {"name": "The ICO boom", "story": "Retail speculation and token offerings took Bitcoin close to $20,000 in December 2017."},
+    "btc:2021": {"name": "Pandemic-liquidity crypto boom", "story": "Stimulus-era liquidity and institutional adoption carried Bitcoin above $65,000 in November 2021."}
+  },
+
+  "case_studies": [
+    {
+      "id": "nifty1992", "name": "The Harshad Mehta bull run", "region": "India", "series": "nifty50",
+      "start": "1990-07-06", "peak_before": "1992-06-30",
+      "story": "Broker Harshad Mehta used funds diverted from the interbank securities market to bid up shares. The index more than quadrupled in 21 months and fell by roughly half after the scheme was exposed in April 1992. Index history starts in July 1990, too short for the classifier, so it is analysed by direct LPPLS fit."
+    },
+    {
+      "id": "realty2008", "name": "The property developer boom", "region": "India", "series": "niftyrealty",
+      "start": "2006-12-29", "peak_before": "2008-03-31",
+      "story": "Developer listings in 2007 created a new sector index that roughly tripled in a year and then lost about 90%. The index only begins in December 2006, so it is analysed by direct LPPLS fit."
+    },
+    {
+      "id": "sp2000", "name": "The dot-com bubble (S&P 500)", "region": "USA", "series": "sp500",
+      "start": "1996-01-05", "peak_before": "2000-12-29",
+      "story": "Internet and telecom valuations pulled the broad US market to its March 2000 high. The S&P 500 then fell 49% by October 2002."
+    },
+    {
+      "id": "sp1929", "name": "The Great Crash (S&P 500)", "region": "USA", "series": "sp500",
+      "start": "1927-12-30", "peak_before": "1929-12-31",
+      "story": "The same episode as the Dow's 1929 peak, on the broader index whose daily history begins at the end of 1927."
+    }
+  ],
+
+  "reconstructed": [
+    {
+      "id": "mississippi1720", "name": "The Mississippi Bubble", "region": "Europe", "market": "Compagnie des Indes share, Paris (livres)",
+      "peak": "1720-01-08",
+      "source": "Approximate quotes after Garber (1990), 'Famous First Bubbles', and Murphy (1997), 'John Law'.",
+      "story": "John Law merged France's trading companies, tax farms and note-issuing bank. Shares issued at 500 livres passed 10,000 by January 1720, were pegged at 9,000 with newly printed notes, and collapsed when the peg was withdrawn.",
+      "anchors": [["1719-05-15", 500], ["1719-07-20", 1000], ["1719-08-25", 3000], ["1719-09-30", 5000], ["1719-10-31", 6500], ["1719-12-02", 9400], ["1720-01-08", 10100], ["1720-02-15", 9500], ["1720-03-05", 9000], ["1720-05-21", 9000], ["1720-05-31", 4200], ["1720-07-31", 4500], ["1720-09-30", 2000], ["1720-12-31", 1000], ["1721-09-30", 500]]
+    },
+    {
+      "id": "southsea1720", "name": "The South Sea Bubble", "region": "Europe", "market": "South Sea Company stock, London (pounds per 100 nominal)",
+      "peak": "1720-06-25",
+      "source": "Quotes from the open '1720 Twin Bubbles' casebook (ljwhite-au, compiled from Noorthouck 1773, Duguid and the 1911 Britannica), with the January to May path after commonly cited figures.",
+      "story": "The company offered to convert the British national debt into its own shares and sold new stock on instalment plans. The price rose from about 128 to 1,050 in six months and was back below 200 by October.",
+      "anchors": [["1720-01-01", 128], ["1720-01-22", 135], ["1720-02-29", 175], ["1720-03-31", 330], ["1720-04-14", 300], ["1720-04-29", 400], ["1720-05-19", 375], ["1720-05-31", 550], ["1720-06-02", 890], ["1720-06-17", 1000], ["1720-06-25", 1050], ["1720-08-18", 820], ["1720-08-24", 820], ["1720-09-15", 520], ["1720-09-20", 410], ["1720-10-14", 170]]
+    },
+    {
+      "id": "nikkei1989", "name": "Japan's bubble economy", "region": "Asia", "market": "Nikkei 225, Tokyo",
+      "peak": "1989-12-29",
+      "source": "Approximate published closes at year ends and well-known turning points.",
+      "story": "Cheap credit after the 1985 Plaza Accord inflated land and share prices together. The Nikkei tripled in four years to just under 39,000 and did not regain that level for 34 years.",
+      "anchors": [["1985-12-28", 13113], ["1986-08-20", 18936], ["1986-10-22", 15820], ["1986-12-26", 18701], ["1987-06-17", 25929], ["1987-10-14", 26646], ["1987-11-11", 21036], ["1987-12-28", 21564], ["1988-12-28", 30159], ["1989-06-30", 32949], ["1989-12-29", 38916], ["1990-04-02", 28002], ["1990-10-01", 20222], ["1990-12-28", 23849], ["1991-12-30", 22984], ["1992-08-18", 14309]]
+    },
+    {
+      "id": "nasdaq2000", "name": "The dot-com bubble (Nasdaq)", "region": "USA", "market": "Nasdaq Composite",
+      "peak": "2000-03-10",
+      "source": "Approximate published closes at quarter ends and well-known turning points.",
+      "story": "Internet listings with little revenue came to dominate the index. It doubled in the year to March 2000 and then fell 78% by October 2002.",
+      "anchors": [["1995-12-29", 1052], ["1996-12-31", 1291], ["1997-12-31", 1570], ["1998-07-20", 2014], ["1998-10-08", 1419], ["1998-12-31", 2193], ["1999-03-31", 2461], ["1999-06-30", 2686], ["1999-09-30", 2746], ["1999-12-31", 4069], ["2000-03-10", 5049], ["2000-04-14", 3321], ["2000-05-23", 3164], ["2000-07-17", 4275], ["2000-09-01", 4234], ["2000-12-29", 2471], ["2001-04-04", 1638], ["2001-05-22", 2313], ["2001-09-21", 1423], ["2001-12-31", 1950], ["2002-10-09", 1114]]
+    },
+    {
+      "id": "shanghai2007", "name": "China's 2007 A-share bubble", "region": "Asia", "market": "Shanghai Composite",
+      "peak": "2007-10-16",
+      "source": "Approximate published closes at half-year ends and well-known turning points.",
+      "story": "Share-structure reform and a flood of new retail accounts lifted the index sixfold from mid-2005. It lost 71% in the twelve months after October 2007.",
+      "anchors": [["2005-07-11", 1011], ["2005-12-30", 1161], ["2006-06-30", 1672], ["2006-12-29", 2675], ["2007-02-26", 3041], ["2007-02-27", 2771], ["2007-05-29", 4335], ["2007-06-04", 3670], ["2007-06-29", 3821], ["2007-08-31", 5219], ["2007-10-16", 6092], ["2007-11-28", 4804], ["2007-12-28", 5262], ["2008-01-14", 5498], ["2008-04-18", 3095], ["2008-06-30", 2736], ["2008-09-18", 1896], ["2008-10-28", 1772], ["2008-12-31", 1821]]
+    }
+  ],
+
+  "narrative": [
+    {"id": "canal1793", "name": "British Canal Mania", "region": "Europe", "year": 1793, "story": "Early canal dividends set off a rush of new canal acts and subscriptions that ended with the financial crisis of 1793."},
+    {"id": "panic1825", "name": "Latin American loan and mining mania", "region": "Europe", "year": 1825, "story": "London investors bought bonds and mining shares of newly independent Latin American states, including the fictitious country of Poyais. The Panic of 1825 followed."},
+    {"id": "railway1845", "name": "British Railway Mania", "region": "Europe", "year": 1845, "story": "Parliament authorised thousands of miles of new lines sold on part-paid shares. Prices peaked in 1845 and calls on capital dragged them down for five years."},
+    {"id": "vienna1873", "name": "The Gruenderzeit boom", "region": "Europe", "year": 1873, "story": "A company-founding boom in Vienna and Berlin ended with the Vienna stock exchange crash of May 1873 and the long depression."},
+    {"id": "florida1925", "name": "Florida land boom", "region": "USA", "year": 1925, "story": "Binder options on Florida lots traded hands many times a day until transport bottlenecks and the 1926 Miami hurricane ended the boom."},
+    {"id": "gold1980", "name": "Gold and silver, 1980", "region": "Global", "year": 1980, "story": "Inflation fear and the Hunt brothers' silver corner took gold from under $250 to $850 in a year. Monthly data only, so it sits outside the weekly model."},
+    {"id": "kuwait1982", "name": "Souk al-Manakh", "region": "Asia", "year": 1982, "story": "Kuwait's unofficial exchange ran on post-dated cheques. When one bounced in August 1982, tens of billions of dollars of paper claims collapsed."},
+    {"id": "taiwan1990", "name": "Taiwan's retail mania", "region": "Asia", "year": 1990, "story": "The TAIEX rose from about 1,000 in 1986 to over 12,000 in February 1990 and fell roughly 80% in eight months."},
+    {"id": "asia1997", "name": "Asian financial crisis", "region": "Asia", "year": 1997, "story": "Short-term dollar borrowing funded property and equity booms across Southeast Asia until the Thai baht broke its peg in July 1997."},
+    {"id": "housing2006", "name": "US housing bubble", "region": "USA", "year": 2006, "story": "Securitised subprime lending pushed national house prices to a 2006 peak. The unwinding became the global financial crisis."},
+    {"id": "china2015", "name": "China's margin-fuelled rally", "region": "Asia", "year": 2015, "story": "Margin finance took the Shanghai Composite up about 150% in a year to June 2015. It lost a third in three weeks."}
+  ]
+}
