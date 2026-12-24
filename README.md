@@ -13,20 +13,20 @@ a dashboard lets you rewind the whole thing to any week since 1994.
 
 ![The monitor, rewound to nine weeks before the January 2008 peak](docs/img/monitor.png)
 
-It is a research project, and it reports what it found rather than what would
-sound best. Out of sample it ranks pre-crash weeks above normal weeks well and
-it flagged nearly every historical bubble before its peak. It also raises many
-false alarms, and most of its signal comes from two plain measures of how far
-and how fast prices have risen; the LPPLS-based indicators add little on top of
-those. The numbers are in [Results](#results). Nothing here is investment advice.
+It is a research project. In cross-validation it ranked a pre-crash week above
+a normal week 83% of the time and flagged 37 of 39 historical bubbles before
+their peak. It also raised an alarm in 40% of normal half-years, and most of
+its signal comes from two plain measures of how far and how fast prices have
+risen; the LPPLS-based indicators add little on top of those. The full numbers
+are in [Results](#results). Nothing here is investment advice.
 
-## What is in the project
+## Components
 
 | Part | What it does | Where |
 | :-- | :-- | :-- |
 | LPPLS engine | Filimonov-Sornette linearisation, batched differential evolution, 13 nested windows per week, qualification filters, LPPLS confidence | `src/bulbula/lppls.py` |
 | Explosive-root test | Backward sup-ADF statistic (Phillips, Shi and Yu) | `src/bulbula/explosive.py` |
-| Bubble labels | A volatility-scaled rule that finds bubble peaks in real prices, with no hand-picking | `src/bulbula/labels.py` |
+| Bubble labels | A volatility-scaled rule that finds bubble peaks in real prices | `src/bulbula/labels.py` |
 | Seven indicators | 21 point-in-time features in seven groups, each with a direction fixed by theory | `src/bulbula/indicators.py` |
 | Literature study | 61 papers coded by the warning signs they support, weighted and bootstrapped to choose the seven | `src/bulbula/literature.py`, `data/catalogue/literature.csv` |
 | Bubble atlas | 62 episodes from 1720 to 2024 in four evidence tiers | `data/catalogue/bubbles.json`, `src/bulbula/export.py` |
@@ -91,12 +91,12 @@ Across the 12 Indian indices the overlay had a smaller worst drawdown than buy a
 
 **Reading these results**
 
-- **There is no single accuracy figure.** Only 6.2% of weeks are pre-crash weeks, so raw accuracy rewards never raising an alarm. The fair summaries are ROC AUC (0.83) and balanced accuracy (76%).
-- **Bubbles were caught, at the price of false alarms.** 37 of 39 were flagged before the peak (the first alarm came a median of 25 weeks before it, out of the 26 weeks counted), and 40% of normal half-years were flagged too. Only 13% of flagged half-years ended in a crash. An alarm is a reason to review risk, not a crash date.
-- **Most of the signal is how far and how fast prices have risen.** The one-year run-up alone scores an AUC of 0.82 and trend stretch alone 0.83, against 0.83 for the full committee.
-- **LPPLS adds little here.** LPPLS confidence alone scores 0.69; the committee without it scores 0.827 against 0.827 with it; and 13 of 62 fits of the second layer give it any weight.
-- **The overlay works like insurance.** On the Nifty 50 it cut the worst drawdown to -39% from -59% and returned 11.5% a year against 11.6%. A plain 40-week trend rule had a Sharpe ratio of 0.38 against the overlay's 0.36.
-- **The model was developed on bubbles from 1888 to 2019.** Earlier episodes in the atlas are reconstructions or narrative only and never enter a metric.
+- There is no single accuracy figure. Only 6.2% of weeks are pre-crash weeks, so raw accuracy rewards never raising an alarm. The fair summaries are ROC AUC (0.83) and balanced accuracy (76%).
+- Bubbles were caught, at the price of false alarms. 37 of 39 were flagged before the peak (the first alarm came a median of 25 weeks before it, out of the 26 weeks counted), and 40% of normal half-years were flagged too. Only 13% of flagged half-years ended in a crash, so an alarm is a reason to review risk.
+- Most of the signal is how far and how fast prices have risen. The one-year run-up alone scores an AUC of 0.82 and trend stretch alone 0.83, against 0.83 for the full committee.
+- LPPLS adds little here. LPPLS confidence alone scores 0.69; the committee without it scores 0.827 against 0.827 with it; and 13 of 62 fits of the second layer give it any weight.
+- The overlay reduced drawdowns without raising returns. On the Nifty 50 it cut the worst drawdown to -39% from -59% and returned 11.5% a year against 11.6%. A plain 40-week trend rule had a Sharpe ratio of 0.38 against the overlay's 0.36.
+- The model was developed on weekly data from 1888 to 2019. Earlier episodes in the atlas are reconstructions or narrative only and never enter a metric.
 <!-- results:end -->
 
 ## Quick start
@@ -174,7 +174,7 @@ for a local copy.
 | Indicators | What each indicator measures, the evidence for it and how it behaved before past peaks |
 | Bubble atlas | 62 episodes on a timeline, each with its price path, LPPLS fit and score |
 | Research | The 61-paper study: which warning signs the literature supports and how the seven were chosen |
-| Model scorecard | Every evaluation result, including the unflattering ones |
+| Model scorecard | Cross-validation, walk-forward and holdout results, the comparison with other models and the committee weights |
 | Risk lab | The exposure overlay with adjustable policy, benchmarks, value at risk and a crash replay |
 | LPPL lab | Fit the LPPLS model in the browser, on a real index or on a synthetic bubble you design |
 
@@ -189,7 +189,7 @@ committed contents of `web/`. After the dashboard files or their data change on
 
 ![The LPPL lab](docs/img/lab.png)
 
-## How the evaluation is kept honest
+## Evaluation safeguards
 
 - Labels come from a rule, not from a list of famous crashes.
 - A week's label is only final 130 weeks later, so every split leaves a 130-week
@@ -225,9 +225,11 @@ crude, gold and the Shiller S&P series from the `datasets` organisation on
 GitHub, and Bitcoin from Coin Metrics community data. Each source has its own
 terms; check them before redistributing raw files.
 
-The paper list and its coding, and the anchor quotes behind the five
-reconstructed price paths, were compiled by hand. Check citations against the
-original sources before relying on them.
+The 61 citations in the paper table were checked against publisher, RePEc, NBER
+and arXiv records in December 2026. The coding of which warning signs each paper
+supports, and the anchor quotes behind the five reconstructed price paths, have
+not been checked against the original sources. Verify a coding or a quote before
+relying on it.
 
 ## Licence
 

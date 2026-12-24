@@ -260,7 +260,7 @@
       const show = () => (st.mode === 'real' ? showReal() : showSynthetic());
       drawModes();
       await show();
-      root.appendChild(h('p', { class: 'foot', text: 'Filter ranges follow the LPPLS confidence literature (Sornette and co-authors, 2015), adapted to weekly data. The browser code is a port of the Python engine and is checked against it in the test suite.' }));
+      root.appendChild(h('p', { class: 'foot', text: 'Filter ranges follow the LPPLS confidence indicator of Sornette, Demos, Zhang, Cauwels, Filimonov and Zhang (2015), adapted to weekly data. The browser code is a port of the Python engine and is checked against it in the test suite.' }));
     },
   });
 })();

@@ -20,3 +20,14 @@ def test_report_states_the_stored_numbers():
 def test_readme_results_block_is_current():
     assert report.README.exists()
     assert report.readme_is_current(), "run `bulbula report --write` after retraining"
+
+
+@needs_model
+def test_readme_summary_matches_the_stored_numbers():
+    # the summary above the generated block is written by hand
+    m = model.load_metrics()
+    o, ep, case = m["cv"]["overall"], m["episodes"], m["cv"]["case"]
+    text = " ".join(report.README.read_text().split())
+    assert f"a normal week {o['roc_auc']:.0%} of the time" in text
+    assert f"flagged {ep['detected']} of {ep['n']} historical bubbles" in text
+    assert f"an alarm in {case['fp'] / case['normal_cases']:.0%} of normal half-years" in text

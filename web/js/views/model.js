@@ -1,4 +1,4 @@
-/* Model scorecard: every out-of-sample number, including the unflattering ones. */
+/* Model scorecard: every out-of-sample number. */
 (function () {
   'use strict';
   const B = window.B, { h, fmt } = B;
@@ -31,7 +31,7 @@
       const frozenW = Object.fromEntries(M.frozen.weights.map((w) => [w.key, w.weight]));
       const fpShare = cs.fp / cs.normal_cases;
 
-      root.appendChild(B.head('Model scorecard', 'How good is the score, honestly?',
+      root.appendChild(B.head('Model scorecard', 'Out-of-sample results',
         `The model is a committee: seven small logistic models, one per indicator, and a second layer that learns how much to trust each. It was developed on ${int(M.train_rows)} weekly snapshots of ${M.train_series} markets from ${M.train_start.slice(0, 4)} to ${fmt.monthYear(M.train_end)}, containing ${M.train_episodes} bubbles. Every figure below is out of sample: first cross-validation that holds out a whole era at a time, then a walk-forward replay, then a holdout.`));
 
       root.appendChild(h('div', { class: 'grid g-4' },
@@ -125,7 +125,7 @@
           { label: 'Bubbles flagged', cls: 'r n', cell: (c) => `${c.episodes_detected} of ${c.episodes}` },
           { label: 'Half-year balanced accuracy', cls: 'r n', cell: (c) => pc(c.case.balanced_accuracy, 1) },
         ], M.comparison, { selected: (c) => c.key === 'committee' }),
-        h('p', { class: 'note', text: `The plain finding: a single feature, the one-year run-up, scores an AUC of ${sc(bench.roc_auc)} against the committee\u2019s ${sc(me.roc_auc)}, and flags ${bench.episodes_detected} bubbles to its ${me.episodes_detected}. The committee has the best pooled AUC of the multi-feature models and is the easiest to read, but it does not clearly beat the benchmark. Its worst era scores ${sc(me.era_auc_min)}; the tree models\u2019 worst are ${trees.map((c) => sc(c.era_auc_min)).join(' and ')}. ${bestAlone.name} alone, one of its seven members, scores ${sc(M.ablations.alone[bestAlone.key].roc_auc)}.` }),
+        h('p', { class: 'note', text: `A single feature, the one-year run-up, scores an AUC of ${sc(bench.roc_auc)} against the committee\u2019s ${sc(me.roc_auc)}, and flags ${bench.episodes_detected} bubbles to its ${me.episodes_detected}. The committee has the best pooled AUC of the multi-feature models and is the easiest to read, but it does not clearly beat the benchmark. Its worst era scores ${sc(me.era_auc_min)}; the tree models\u2019 worst are ${trees.map((c) => sc(c.era_auc_min)).join(' and ')}. ${bestAlone.name} alone, one of its seven members, scores ${sc(M.ablations.alone[bestAlone.key].roc_auc)}.` }),
         h('p', { class: 'note', text: 'How the model was chosen: these seven forms were compared on this same cross-validation before the committee was picked, so its figures are slightly flattered by that choice. The walk-forward and holdout results further down played no part in choosing it.' })));
 
       // ---- weights
@@ -152,7 +152,7 @@
             { label: `Range over ${folds.length} folds`, cls: 'r n', cell: (i) => `${range(i.key)[0].toFixed(2)} to ${range(i.key)[1].toFixed(2)}` },
           ], S.indicators),
           h('div', {}, h('div', { class: 'eyebrow', style: { marginBottom: '6px' }, text: 'Weights at each walk-forward refit' }), wEl)),
-        h('p', { class: 'note', text: `The whisker on each bar is the range across cross-validation folds. Counting those ${folds.length} folds and the ${stackedFits.length} walk-forward refits that had a fitted second layer, ${always.length ? `${and(always.map((i) => B.lc(i.name)))} ${always.length === 1 ? 'is the only member with' : 'have'} weight in all ${allFits.length} fits` : `no member has weight in all ${allFits.length} fits`}. ${sometimes.length ? `The rest come and go with the training window: ${and(sometimes.map((i) => `${B.lc(i.name)} in ${fitCount(i.key)}`))}. A weight that comes and goes should be read as unproven, not as zero and not as established.` : ''}${never.length ? ` ${and(never.map((i) => i.name))} never earned any.` : ''} Before there were enough finished bubbles to fit the second layer, every member had an equal vote of ${fmt.num(1 / S.indicators.length, 2)}.` }));
+        h('p', { class: 'note', text: `The whisker on each bar is the range across cross-validation folds. Counting those ${folds.length} folds and the ${stackedFits.length} walk-forward refits that had a fitted second layer, ${always.length ? `${and(always.map((i) => B.lc(i.name)))} ${always.length === 1 ? 'is the only member with' : 'have'} weight in all ${allFits.length} fits` : `no member has weight in all ${allFits.length} fits`}. ${sometimes.length ? `The rest come and go with the training window: ${and(sometimes.map((i) => `${B.lc(i.name)} in ${fitCount(i.key)}`))}. A weight that comes and goes should be read as unproven.` : ''}${never.length ? ` ${and(never.map((i) => i.name))} never earned any.` : ''} Before there were enough finished bubbles to fit the second layer, every member had an equal vote of ${fmt.num(1 / S.indicators.length, 2)}.` }));
       root.appendChild(wCard);
       B.lineChart(wEl, {
         height: 250, label: 'Committee weights at each walk-forward refit', margin: { l: 40 },
@@ -223,8 +223,8 @@
           B.tile(sc(hmx.roc_auc), 'ROC AUC', `${int(hmx.n)} weekly snapshots, ${int(hmx.positives)} of them pre-crash.`),
           B.tile(pc(hmx.balanced_accuracy), 'Balanced accuracy', `Sensitivity ${pc(hmx.sensitivity)}, specificity ${pc(hmx.specificity)}.`),
           B.tile(`${hc.tp} of ${hc.bubble_cases}`, 'Bubbles flagged', ho.episodes.map((e) => `${names[e.series] || e.series}, ${fmt.monthYear(e.peak_date)}`).join('; ') + '.'),
-          B.tile(pc(hc.fp / hc.normal_cases), 'Normal half-years with a false alarm', `${int(hc.fp)} of ${int(hc.normal_cases)}. The alarm was on far more often than in the past.`)),
-        h('p', { class: 'note', text: `${hc.bubble_cases} bubbles are too few to conclude much. The honest reading is that ranking held up (AUC ${sc(hmx.roc_auc)}) while the 0.5 line raised alarms in ${int(hc.fp)} of ${int(hc.normal_cases)} normal half-years of the post-2021 bull market. The frozen model put its weight on ${B.list(M.frozen.weights.filter((w) => w.weight >= 0.005).map((w) => B.lc(indName[w.key]))).replace(' or ', ' and ')}.` })));
+          B.tile(pc(hc.fp / hc.normal_cases), 'Normal half-years with a false alarm', `${int(hc.fp)} of ${int(hc.normal_cases)}, against ${pc(fpShare)} in cross-validation.`)),
+        h('p', { class: 'note', text: `${hc.bubble_cases} bubbles are too few to conclude much. Pre-crash weeks still ranked above normal ones (AUC ${sc(hmx.roc_auc)}), while the 0.5 line raised alarms in ${int(hc.fp)} of ${int(hc.normal_cases)} normal half-years of the post-2021 bull market. The frozen model put its weight on ${B.list(M.frozen.weights.filter((w) => w.weight >= 0.005).map((w) => B.lc(indName[w.key]))).replace(' or ', ' and ')}.` })));
 
       // ---- episodes
       const eps = [...M.episodes.table].sort((a, b) => a.peak_date.localeCompare(b.peak_date));

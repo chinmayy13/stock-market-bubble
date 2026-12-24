@@ -11,7 +11,8 @@ predicts (``indicators.SIGN``):
 * Level 2 - a logistic meta-learner with non-negative weights combines the
   log-odds of the seven votes.  It is trained on *cross-fitted* votes
   (time-blocked, purged), so an indicator earns weight only for signal that
-  holds out of sample.  A weight of zero is a finding, not a bug.
+  holds out of sample.  A weight of zero means the indicator added nothing
+  once the others were known.
 
 Classes are weighted to a balanced prior, so a score of 0.5 means "as much like
 a pre-crash week as a normal week".  The decision threshold is fixed at 0.5 and
@@ -23,7 +24,7 @@ committee and are not part of the score.
 
 Evaluation
 ----------
-* Era-blocked, purged cross-validation.  The calendar is cut into eight eras;
+* Era-blocked, purged cross-validation.  The calendar is cut into seven eras;
   each is held out in turn across *all* series at once, and training rows
   within the embargo of the held-out era are purged.  One global event (2008,
   say) can therefore never appear on both sides of a split.

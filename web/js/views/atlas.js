@@ -39,8 +39,9 @@
       const splitTag = (e) => (e.split === 'holdout' ? h('span', { class: 'tag on', text: 'held out' }) : e.split === 'embargo' ? h('span', { class: 'tag', text: 'embargo gap' }) : null);
 
       const years = eps.map((e) => +(e.peak ? e.peak.slice(0, 4) : e.year)).filter((y) => y > 0);
+      const latest = eps.filter((e) => e.peak).reduce((a, b) => (a.peak > b.peak ? a : b));
       root.appendChild(B.head('Atlas', `Three centuries of bubbles, ${Math.min(...years)} to ${Math.max(...years)}`,
-        `${eps.length} episodes, from John Law\u2019s Mississippi Company to the Covid-era booms. They are kept in four groups, because the evidence behind them differs, and only the first group trains or tests the model.`));
+        `${eps.length} episodes, from John Law\u2019s Mississippi Company to the ${latest.market} peak of ${fmt.monthYear(latest.peak)}. They are kept in four groups, because the evidence behind them differs, and only the first group trains or tests the model.`));
 
       root.appendChild(h('div', { class: 'grid g-4' },
         B.tile(String(c.model), 'Found by rule in real prices', `Weekly index data from 1885. These train and test the model. ${held} peaked after 2021 and are held out${gap ? `; ${gap} fell in the gap between the two and ${gap === 1 ? 'is' : 'are'} scored walk-forward only` : ''}.`),

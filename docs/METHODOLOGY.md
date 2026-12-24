@@ -30,7 +30,7 @@ set to zero, because the true return is unknown).
   their count, which is why confidence intervals resample whole blocks.
 - Before 1885 the project has no weekly prices at all.
 
-## 2. What counts as a bubble
+## 2. Bubble definition
 
 Labels come from a rule applied to every series, not from a list of famous
 crashes (`labels.py`). With σ the series' annualised volatility:
@@ -75,9 +75,10 @@ candidates.
   B < 0. A qualified fit with B > 0 is a negative bubble.
 - **LPPLS confidence** is the share of the thirteen windows that qualify.
 
-The parameter ranges follow the LPPLS confidence-indicator literature. Its
-relative-error condition was replaced by the R² floor while the engine was being
-written, before any panel was built. The filters, the label rule of section 2,
+The parameter ranges follow the LPPLS confidence indicator of Sornette, Demos,
+Zhang, Cauwels, Filimonov and Zhang (2015). Its relative-error condition was
+replaced by the R² floor while the engine was being written, before any panel
+was built. The filters, the label rule of section 2,
 the alarm line and the case rule of section 6 were each set once, before any
 model was trained, and were not revised afterwards.
 
@@ -103,7 +104,7 @@ and scaled by trailing volatility (a 10-year rolling window with a 2-year
 minimum). Fourteen have a direction fixed in advance by theory (`indicators.SIGN`);
 the model is not allowed to use them the other way round.
 
-### Why these seven
+### Selection of the seven
 
 `literature.py` reads `data/catalogue/literature.csv`: 61 papers from 1981 to
 2019, each coded by which of 13 families of warning sign it proposes, tests or
@@ -118,12 +119,14 @@ documents. Forty are empirical studies.
 - Five families need data that does not exist for every market back to the
   1880s (turnover, credit, short-sale limits, money, issuance). The seven
   indicators are the seven best-supported families that prices alone can
-  measure. Each is selected in at least 95% of the resamples; the eighth
-  price-observable family, negative skewness, in 11%.
+  measure. The least stable of them, run-up and acceleration, is selected in
+  94.6% of the resamples; the eighth price-observable family, negative
+  skewness, in 11%.
 
-**Limit.** The paper list and its coding were compiled by hand and are a
-judgement, not a systematic review with a search protocol. Check citations
-against the original sources.
+**Limit.** The paper list and its coding are a judgement, not a systematic
+review with a search protocol. The citations were checked against publisher,
+RePEc, NBER and arXiv records in December 2026; the coding of which signals each
+paper supports was not checked against the papers' text.
 
 ## 5. The model
 
@@ -146,7 +149,7 @@ and was fixed before testing.
 The score is not a probability. Balanced class weights inflate it; weeks scoring
 above 0.9 were pre-crash about 30% of the time.
 
-### Three models, three jobs
+### Model fits and their uses
 
 | Model | Fitted on | Used for |
 | :-- | :-- | :-- |
@@ -163,7 +166,8 @@ means weeks up to 5 July 2019. All model development used only these.
 1946-1979, 1980-1994, 1995-2003, 2004-2011, 2012-2019). Each era is scored by a
 model trained on the others, with training weeks within 130 weeks of the era
 removed. Ordinary shuffled cross-validation would put weeks from one bubble on
-both sides of the split and report much better numbers.
+both sides of the split, so the model would be tested on bubbles it had trained
+on.
 
 **Week level and case level.** Week-level metrics treat each snapshot as a
 prediction. Case-level metrics group snapshots into 26-week cases: each bubble's
@@ -222,7 +226,7 @@ the lift a qualified LPPLS fit adds to an alarm.
 | Narrative | 11 | Documented manias with no price series here | Never |
 
 Reconstructed paths are labelled on every chart that shows them. Their anchor
-quotes were compiled by hand and should be checked against the cited histories.
+quotes have not been checked against the cited histories.
 
 ## 8. Risk management
 

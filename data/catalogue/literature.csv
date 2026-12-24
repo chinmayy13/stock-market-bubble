@@ -21,7 +21,7 @@ P19,"Bree, Challet & Peirano",2013,Prediction accuracy and sloppiness of log-per
 P20,Geraskin & Fantazzini,2013,Everything you always wanted to know about log-periodic power laws for bubble modeling but were afraid to ask,European Journal of Finance,review,critical-point,superexp;logperiodic
 P21,"Lin, Ren & Sornette",2014,The volatility-confined LPPL model: a consistent model of 'explosive' financial bubbles with mean-reverting residuals,International Review of Financial Analysis,method,critical-point,superexp;logperiodic;volatility
 P22,"Sornette, Demos, Zhang, Cauwels, Filimonov & Zhang",2015,Real-time prediction and post-mortem analysis of the Shanghai 2015 stock market bubble and crash,Journal of Investment Strategies,empirical,critical-point,superexp;logperiodic
-P23,"Zhang, Zhang & Sornette",2016,LPPLS bubble indicators over two centuries of the S&P 500 index,Physica A,empirical,critical-point,superexp;logperiodic
+P23,"Zhang, Sornette, Balcilar, Gupta, Ozdemir & Yetkiner",2016,LPPLS bubble indicators over two centuries of the S&P 500 index,Physica A,empirical,critical-point,superexp;logperiodic
 P24,"Wheatley, Sornette, Huber, Reppen & Gantner",2019,Are Bitcoin bubbles predictable? Combining a generalized Metcalfe's law and the log-periodic power law singularity model,Royal Society Open Science,empirical,critical-point,superexp;logperiodic;valuation
 P25,"Gerlach, Demos & Sornette",2019,Dissection of Bitcoin's multiscale bubble history from January 2012 to February 2018,Royal Society Open Science,empirical,critical-point,superexp;logperiodic
 P26,Shiller,1981,Do stock prices move too much to be justified by subsequent changes in dividends?,American Economic Review,empirical,valuation,valuation;volatility
@@ -59,4 +59,4 @@ P57,Garber,1990,Famous first bubbles,Journal of Economic Perspectives,history,ec
 P58,Temin & Voth,2004,Riding the South Sea bubble,American Economic Review,history,economic-history,feedback;constraints
 P59,"Dale, Johnson & Tang",2005,Financial markets can go mad: evidence of irrational behaviour during the South Sea Bubble,Economic History Review,history,economic-history,valuation
 P60,"Frehen, Goetzmann & Rouwenhorst",2013,New evidence on the first financial bubble,Journal of Financial Economics,history,economic-history,valuation
-P61,Goetzmann,2016,Bubble investing: learning from history,NBER Working Paper,history,economic-history,runup
+P61,Goetzmann,2015,Bubble investing: learning from history,NBER Working Paper,history,economic-history,runup

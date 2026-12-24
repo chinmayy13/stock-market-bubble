@@ -33,7 +33,7 @@
         `The literature study ranked ${S.project.families} families of bubble precursor. These are the seven best-supported ones that can be measured from weekly closing prices alone, the only data that exists for every market back to the 1880s. Each is computed using nothing after the week it describes.`));
 
       root.appendChild(h('div', { class: 'callout' },
-        h('strong', { text: 'What the data says about them. ' }),
+        h('strong', { text: 'Evidence from cross-validation. ' }),
         `Tested one at a time, ${B.lc(ranked[0].name)} and ${B.lc(ranked[1].name)} separate pre-crash weeks from normal weeks best (AUC ${fmt.score(alone[ranked[0].key].roc_auc)} and ${fmt.score(alone[ranked[1].key].roc_auc)}). `,
         `LPPLS confidence, the indicator the theory puts first, reaches ${fmt.score(alone.lppls.roc_auc)} on its own. ${zero.length ? `Once the others are present, the committee in use now (the ${S.live.refit_year} refit) gives no weight to ${B.list(zero.map((i) => B.lc(i.name)))}.` : 'The committee in use now gives every indicator some weight.'} ${weights.logperiodic > 0 ? `The oscillation features taken from the same LPPLS fits carry a weight of ${fmt.score(weights.logperiodic)} in this refit, though not in every one.` : 'The oscillation features taken from the same LPPLS fits get no weight either.'}`));
 

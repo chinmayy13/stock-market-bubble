@@ -126,29 +126,29 @@ def _reading(m: dict, risk: dict | None) -> list[str]:
     fits = [f["weights"] for f in cv["fold_weights"]] + [h["weights"] for h in m["walk_forward"]["weight_history"] if h["stacked"]]
     lppls_fits = sum(1 for f in fits if (f.get("lppls") or 0) >= 0.005)
     out = [
-        f"**There is no single accuracy figure.** Only {_pct(o['base_rate'], 1)} of weeks are pre-crash weeks, so raw "
+        f"There is no single accuracy figure. Only {_pct(o['base_rate'], 1)} of weeks are pre-crash weeks, so raw "
         f"accuracy rewards never raising an alarm. The fair summaries are ROC AUC ({o['roc_auc']:.2f}) and balanced "
         f"accuracy ({_pct(o['balanced_accuracy'])}).",
-        f"**Bubbles were caught, at the price of false alarms.** {ep['detected']} of {ep['n']} were flagged before the "
+        f"Bubbles were caught, at the price of false alarms. {ep['detected']} of {ep['n']} were flagged before the "
         f"peak (the first alarm came a median of {ep['median_lead_weeks']:.0f} weeks before it, out of the {case['weeks']} "
-        f"weeks counted), and {_pct(case['fp'] / case['normal_cases'])} of normal half-years were flagged too. Only {_pct(case['precision'])} of flagged half-years ended in a crash. "
-        f"An alarm is a reason to review risk, not a crash date.",
-        f"**Most of the signal is how far and how fast prices have risen.** The one-year run-up alone scores an AUC of "
+        f"weeks counted), and {_pct(case['fp'] / case['normal_cases'])} of normal half-years were flagged too. "
+        f"Only {_pct(case['precision'])} of flagged half-years ended in a crash, so an alarm is a reason to review risk.",
+        f"Most of the signal is how far and how fast prices have risen. The one-year run-up alone scores an AUC of "
         f"{bench['roc_auc']:.2f} and {names[best].lower()} alone {alone[best]['roc_auc']:.2f}, against {o['roc_auc']:.2f} "
         f"for the full committee.",
-        f"**LPPLS adds little here.** LPPLS confidence alone scores {alone['lppls']['roc_auc']:.2f}; the committee "
+        f"LPPLS adds little here. LPPLS confidence alone scores {alone['lppls']['roc_auc']:.2f}; the committee "
         f"without it scores {without['lppls']['roc_auc']:.3f} against {o['roc_auc']:.3f} with it; and {lppls_fits} of "
         f"{len(fits)} fits of the second layer give it any weight.",
     ]
     if risk:
         st = risk["series"][risk["default"]]["stats"]
         out.append(
-            f"**The overlay works like insurance.** On the {risk['series'][risk['default']]['name']} it cut the worst drawdown "
-            f"to {_pct(st['overlay']['max_drawdown'])} from {_pct(st['hold']['max_drawdown'])} and returned "
+            f"The overlay reduced drawdowns without raising returns. On the {risk['series'][risk['default']]['name']} "
+            f"it cut the worst drawdown to {_pct(st['overlay']['max_drawdown'])} from {_pct(st['hold']['max_drawdown'])} and returned "
             f"{_pct(st['overlay']['cagr'], 1)} a year against {_pct(st['hold']['cagr'], 1)}. A plain 40-week trend rule had "
             f"a Sharpe ratio of {st['trend']['sharpe']:.2f} against the overlay's {st['overlay']['sharpe']:.2f}.")
     out.append(
-        f"**The model was developed on bubbles from {m['train_start'][:4]} to {m['train_end'][:4]}.** Earlier episodes "
+        f"The model was developed on weekly data from {m['train_start'][:4]} to {m['train_end'][:4]}. Earlier episodes "
         f"in the atlas are reconstructions or narrative only and never enter a metric.")
     return out
 

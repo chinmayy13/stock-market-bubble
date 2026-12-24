@@ -25,7 +25,7 @@ INDICATORS = [
         family="superexp",
         question="Is price growth faster than exponential and heading for a finite-time singularity?",
         how="Share of 13 nested windows (1-4 years) whose LPPLS calibration passes the "
-            "Sornette filters, plus the shape of those fits.",
+            "filters of Sornette et al. (2015), plus the shape of those fits.",
         headline="lppls_superexp",
         features=["lppls_conf", "lppls_superexp", "lppls_tc", "lppls_m", "lppls_damping"],
     ),

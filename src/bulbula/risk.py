@@ -5,9 +5,8 @@ Three tools:
 * an exposure overlay that cuts equity weight while a bubble alarm is live,
   back-tested with walk-forward scores only and compared against buy-and-hold,
   a 40-week trend filter and a static mix with the same average exposure;
-* an empirical map from score band to what actually happened next
-  (forward returns and drawdowns), which is the honest translation of a score
-  into risk;
+* an empirical map from score band to what happened next (forward returns
+  and drawdowns), which is how a score translates into risk;
 * historical crash paths for stress-testing a rupee portfolio.
 
 The overlay has one behavioural rule: an alarm stays live for the model's
@@ -134,7 +133,7 @@ def backtest(series_id: str, scores: pd.DataFrame, policy: Policy | None = None)
 
 
 def sensitivity(series_id: str, scores: pd.DataFrame) -> list[dict]:
-    """Overlay results across a grid of policies, to show the default is not cherry-picked."""
+    """Overlay results across a grid of policies, for comparison with the default."""
     df = weekly_frame(series_id, scores)
     ret, score = df["ret"].to_numpy(), df["score"].to_numpy()
     hold = stats(run_strategy(ret, np.ones(len(df)), 0))

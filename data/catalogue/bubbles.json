@@ -1,5 +1,5 @@
 {
-  "_about": "Curated layer of the bubble atlas, 1700-2021. `named` attaches names and context to peaks the rule in bulbula.labels finds in real price data. `case_studies` are real-data episodes analysed by direct LPPLS fit because they lack the three years of history the classifier needs. `reconstructed` paths are interpolated between published quotes and are illustrative only: they never enter model training or any reported metric. `narrative` entries have no price series in this project.",
+  "_about": "Curated layer of the bubble atlas, 1720-2021. `named` attaches names and context to peaks the rule in bulbula.labels finds in real price data. `case_studies` are real-data episodes analysed by direct LPPLS fit because they lack the three years of history the classifier needs. `reconstructed` paths are interpolated between published quotes and are illustrative only: they never enter model training or any reported metric. `narrative` entries have no price series in this project.",
 
   "themes": {
     "india_1994": "After the 1991 reforms India opened to foreign institutional investors in 1992-93. Inflows and a primary-market boom lifted prices until money tightened in late 1994.",

@@ -70,7 +70,7 @@
       compute();
 
       root.appendChild(B.head('Risk lab', 'From a score to a position size',
-        'A warning is only useful if it changes what you hold. This overlay cuts equity exposure when the score crosses an amber or a red line, and restores it once the score has stayed below for a set time. Every result uses walk-forward scores, so each decision uses only what was known that week.'));
+        'The overlay cuts equity exposure when the score crosses an amber or a red line, and restores it once the score has stayed below for a set time. Every result uses walk-forward scores, so each decision uses only what was known that week.'));
 
       // ---- controls
       const outs = {};
@@ -137,7 +137,7 @@
       const across = ids.map((id) => ({ id, name: R.series[id].name, o: R.series[id].stats.overlay, hd: R.series[id].stats.hold }));
       const winS = across.filter((a) => a.o.sharpe > a.hd.sharpe).length, winD = across.filter((a) => a.o.max_drawdown > a.hd.max_drawdown).length, winC = across.filter((a) => a.o.cagr > a.hd.cagr).length;
       const sens = R.sensitivity, sS = sens.filter((x) => x.beats_hold_sharpe).length, sD = sens.filter((x) => x.beats_hold_drawdown).length;
-      root.appendChild(B.card('Does it hold up beyond one index and one setting?', 'The default policy on every Indian index in the project, against buy and hold.',
+      root.appendChild(B.card('Other indices and other settings', 'The default policy on every Indian index in the project, against buy and hold.',
         B.table([
           { label: 'Index', cell: (a) => a.name },
           { label: 'Return a year: overlay', cls: 'r n', cell: (a) => fmt.pct(a.o.cagr, 1) },
@@ -148,7 +148,7 @@
           { label: 'Drawdown: hold', cls: 'r n', cell: (a) => fmt.pct(a.hd.max_drawdown) },
           { label: 'Better risk-adjusted?', cell: (a) => B.yesno(a.o.sharpe > a.hd.sharpe) },
         ], across, { scroll: true }),
-        h('p', { class: 'note', text: `At the default settings the overlay had a smaller worst drawdown on ${winD} of ${across.length} indices, a higher Sharpe ratio on ${winS} and a higher return on ${winC}. Across ${sens.length} combinations of amber line, red line and memory on the Nifty 50, ${sD} had a smaller drawdown than buy and hold and ${sS} a higher Sharpe ratio. The overlay is protection that usually costs some return. It is not a way to earn more.` })));
+        h('p', { class: 'note', text: `At the default settings the overlay had a smaller worst drawdown on ${winD} of ${across.length} indices, a higher Sharpe ratio on ${winS} and a higher return on ${winC}. Across ${sens.length} combinations of amber line, red line and memory on the Nifty 50, ${sD} had a smaller drawdown than buy and hold and ${sS} a higher Sharpe ratio. The overlay cut drawdowns and usually cost some return.` })));
 
       // ---- what followed each band
       const bandBox = h('div'), bandChips = h('div', { class: 'chips' });
@@ -172,7 +172,7 @@
       };
       const bi = R.bands.india, calm = bi[0], crit = bi[bi.length - 1];
       root.appendChild(B.card('What followed each score', 'Every scored week, grouped by its score, and what the index did next.', bandChips, bandBox,
-        h('p', { class: 'note', text: `On Indian indices the median return over the next year was ${fmt.spct(calm.median_fwd52)} after a Calm week and ${fmt.spct(crit.median_fwd52)} after a Critical one. That is the clearest effect. The chance of a 20% fall does not rise steadily with the score: it was ${fmt.pct(calm.prob_dd20)} after Calm weeks and ${fmt.pct(crit.prob_dd20)} after Critical weeks, because many Calm weeks sit in the middle of a crash that has already begun. A low score does not mean safe.` })));
+        h('p', { class: 'note', text: `On Indian indices the clearest difference is in the median return over the next year: ${fmt.spct(calm.median_fwd52)} after a Calm week and ${fmt.spct(crit.median_fwd52)} after a Critical one. The chance of a 20% fall does not rise steadily with the score: it was ${fmt.pct(calm.prob_dd20)} after Calm weeks and ${fmt.pct(crit.prob_dd20)} after Critical weeks, because many Calm weeks sit in the middle of a crash that has already begun. A low score does not mean safe.` })));
       drawBands();
 
       // ---- VaR
