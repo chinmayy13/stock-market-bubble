@@ -3,6 +3,8 @@
 An early-warning system for stock market bubbles, built for Indian equity indices.
 *Bulbula* is Hindi for bubble.
 
+**Live dashboard:** <https://chinmayy13.github.io/stock-market-bubble/>
+
 Each week it reads the price history of twelve NSE indices, calibrates the
 log-periodic power law singularity (LPPLS) model on thirteen nested windows,
 computes six other price-based warning signs, and turns the seven into one
@@ -163,6 +165,9 @@ by two half-year cases.
 
 ## The dashboard
 
+Live at <https://chinmayy13.github.io/stock-market-bubble/>, or run `bulbula serve`
+for a local copy.
+
 | View | What it shows |
 | :-- | :-- |
 | Monitor | The score, the seven votes, price with qualified LPPLS fits, and a time machine to any past week |
@@ -177,6 +182,10 @@ by two half-year cases.
 charts are drawn by `web/js/charts.js` on the small scale helpers in
 `web/js/scales.js`. `web/js/lppls.js` is a port of the Python engine and
 `tests/test_js_port.py` checks the two against each other.
+
+GitHub Pages serves the live copy from the `gh-pages` branch, which holds the
+committed contents of `web/`. After the dashboard files or their data change on
+`main`, `make pages` republishes them.
 
 ![The LPPL lab](docs/img/lab.png)
 
