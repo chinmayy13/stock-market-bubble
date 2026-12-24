@@ -14,7 +14,7 @@
       const kinds = Object.entries(L.kinds).sort((a, b) => b[1] - a[1]), schools = Object.entries(L.schools).sort((a, b) => b[1] - a[1]);
       const hidden = fams.filter((f) => !f.observable), top = fams[0];
 
-      root.appendChild(B.head('Research', `What ${L.n_papers} papers say comes before a crash`,
+      root.appendChild(B.head('Research', `Crash precursors in ${L.n_papers} papers`,
         `Each paper on bubbles and crashes, published ${L.year_min} to ${L.year_max}, was coded for the precursors it proposes, tests or documents. Counting and weighting those codes ranks ${L.n_families} families of precursor. The seven best-supported families that can be measured from price alone became the model\u2019s indicators.`));
 
       root.appendChild(h('div', { class: 'grid g-4' },
@@ -105,7 +105,7 @@
       root.appendChild(B.card('The papers', null, h('div', { class: 'chips' }, q, count), listBox));
       drawList();
 
-      root.appendChild(h('p', { class: 'foot', text: 'The paper list and the coding of each paper were compiled by hand for this project and are a judgment call. Both live in data/catalogue/literature.csv so they can be checked and changed; check a citation against the source before quoting it.' }));
+      root.appendChild(h('p', { class: 'foot', text: 'The choice of papers and the coding of each one are a judgement made for this project. The citations were checked against publisher, RePEc, NBER and arXiv records in December 2026; the coding was not checked against the papers\u2019 text. Both live in data/catalogue/literature.csv so they can be checked and changed; check a paper\u2019s coding against its text before quoting it.' }));
     },
   });
 })();
