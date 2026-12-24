@@ -193,6 +193,7 @@
     research: { q: '' },
     risk: { series: 'nifty50', amber: 0.5, red: 0.7, eAmber: 0.6, eRed: 0.25, memory: 26, cost: 10, portfolio: 1000000, equity: 70, scenario: 3 },
     lab: { series: 'nifty50', end: null, weeks: 156, m: 0.5, w: 8, tc: 0.05 },
+    ui: { theme: 'auto' },
   };
   const hot = window.claude && window.claude.hot;
   function restore(data) {
@@ -241,6 +242,7 @@
   B.start = function () {
     const boot = (data) => {
       restore(data);
+      B.theme.set(B.state.ui.theme);
       window.addEventListener('hashchange', route);
       B.load('summary').then((s) => {
         const foot = document.getElementById('asof');
@@ -251,11 +253,26 @@
     if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
   };
 
-  // theme toggle: follows the viewer until pressed, then flips light/dark for this visit
-  B.toggleTheme = function () {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    B.fireResize();
+  // ---------------------------------------------------------------- theme
+  // Auto follows the viewer's data-theme stamp or the system setting. Light and Dark are the
+  // reader's pick: data-pick on <html>, which the stylesheet ranks above both. Charts take
+  // their colours from CSS variables, so a switch needs no redraw.
+  const THEME_KEY = 'bulbula.theme';
+  const isPick = (t) => t === 'light' || t === 'dark';
+  B.theme = {
+    get: () => { const t = document.documentElement.getAttribute('data-pick'); return isPick(t) ? t : 'auto'; },
+    set(choice) {
+      const root = document.documentElement, pick = isPick(choice) ? choice : 'auto';
+      if (pick === 'auto') root.removeAttribute('data-pick'); else root.setAttribute('data-pick', pick);
+      B.state.ui.theme = pick;
+      try {
+        if (pick === 'auto') localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, pick);
+      } catch (e) { /* storage is unavailable: the pick lasts for this visit */ }
+      document.querySelectorAll('.theme button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === pick)));
+    },
+    bind(group) {
+      group.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) B.theme.set(b.value); });
+      B.theme.set(B.theme.get());
+    },
   };
 })();

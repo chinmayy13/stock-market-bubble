@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bulbula market bubble monitor</title>
-<meta name="claude:search" content="Bulbula is a research dashboard that scores Indian stock indices for bubble risk each week using LPPLS calibrations and six other price indicators. You can rewind the monitor to any week since the 1990s, browse an atlas of bubbles from 1720 onward, read the literature study and the model's out-of-sample scorecard, test a risk overlay, and fit the LPPLS model in the browser. It is an indigo instrument panel with a seven-petal score flower and interactive charts. Also known as a market bubble early-warning monitor.">
+<title>Indian stock market bubble monitor</title>
+<meta name="claude:search" content="Indian stock market bubble monitor is a research dashboard that scores Indian stock indices for bubble risk each week using LPPLS calibrations and six other price indicators. You can rewind the monitor to any week since the 1990s, browse an atlas of bubbles from 1720 onward, read the literature study and the model's out-of-sample scorecard, test a risk overlay, and fit the LPPLS model in the browser. It is a black-and-white instrument panel with a light and a dark theme, a seven-petal score flower and interactive charts. Also known as Bulbula, a market bubble early-warning monitor.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // The reader's theme pick, applied before first paint. With no pick, the viewer or the
+  // system setting decides. js/core.js owns the control.
+  (function () {
+    try {
+      var pick = localStorage.getItem('bulbula.theme');
+      if (pick === 'light' || pick === 'dark') document.documentElement.setAttribute('data-pick', pick);
+    } catch (e) { /* storage can be unavailable; a pick then lasts for one visit */ }
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@600&amp;family=Anek+Latin:wdth,wght@75..125,300..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -13,10 +24,10 @@
 <body>
 <div class="shell">
   <aside class="rail">
-    <a class="brand" href="#monitor" aria-label="Bulbula, home">
+    <a class="brand" href="#monitor" aria-label="Indian stock market bubble monitor, home">
       <span class="deva" lang="hi">बुलबुला</span>
-      <span class="latin">Bulbula</span>
-      <span class="strap">Bubble early warning for Indian equities. <span lang="hi">बुलबुला</span> is Hindi for bubble.</span>
+      <span class="name">Indian stock market bubble monitor</span>
+      <span class="strap"><span lang="hi">बुलबुला</span> is Hindi for bubble.</span>
     </a>
     <nav class="nav" aria-label="Views">
       <a href="#monitor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 4-8 5 9"/><path d="M3 21h18"/></svg>Monitor</a>
@@ -27,13 +38,17 @@
       <a href="#risk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Risk lab</a>
       <a href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8 15h8"/></svg>LPPL lab</a>
     </nav>
+    <div class="theme" role="group" aria-label="Theme">
+      <button type="button" value="auto" aria-pressed="true" title="Follow the system or app setting">Auto</button>
+      <button type="button" value="light" aria-pressed="false">Light</button>
+      <button type="button" value="dark" aria-pressed="false">Dark</button>
+    </div>
     <div class="rail-foot">
-      <button class="theme-btn" type="button" id="theme-btn">Switch light / dark</button>
       <span class="asof" id="asof"></span>
       <span>A research prototype built on public price data. It is not investment advice.</span>
     </div>
   </aside>
-  <main id="main" tabindex="-1"><div class="view"><p class="loading">Loading Bulbula&hellip;</p></div></main>
+  <main id="main" tabindex="-1"><div class="view"><p class="loading">Loading the monitor&hellip;</p></div></main>
 </div>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 
@@ -49,7 +64,7 @@
 <script src="js/views/risk.js"></script>
 <script src="js/views/lab.js"></script>
 <script>
-  document.getElementById('theme-btn').addEventListener('click', B.toggleTheme);
+  B.theme.bind(document.querySelector('.theme'));
   B.start();
 </script>
 </body>

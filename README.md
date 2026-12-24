@@ -3,7 +3,7 @@
 An early-warning system for stock market bubbles, built for Indian equity indices.
 *Bulbula* is Hindi for bubble.
 
-**Live dashboard:** <https://chinmayy13.github.io/stock-market-bubble/>
+**Live dashboard:** [Indian stock market bubble monitor](https://chinmayy13.github.io/stock-market-bubble/)
 
 Each week it reads the price history of twelve NSE indices, calibrates the
 log-periodic power law singularity (LPPLS) model on thirteen nested windows,
@@ -166,7 +166,8 @@ by two half-year cases.
 ## The dashboard
 
 Live at <https://chinmayy13.github.io/stock-market-bubble/>, or run `bulbula serve`
-for a local copy.
+for a local copy. It has a light theme on white and a dark theme on black, and
+follows the system setting until you pick one.
 
 | View | What it shows |
 | :-- | :-- |
